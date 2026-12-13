@@ -10,18 +10,24 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAP_h
-# define PUSH_SWAP_h
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
 
 
-typedef struct s_list
+typedef struct s_node
 {
-    int	value;
-	int	index;
-	void	*prev;
-	void	*next;
-} t_list;
+    int		value;
+	int		index;
+	struct	s_node	*prev;
+	struct	s_node	*next;
+} t_node;
 
+typedef struct s_stack
+{
+	t_node	*first;
+	t_node	*last;
+	int		size;
+} t_stack;
 
 #endif
