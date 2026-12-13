@@ -13,6 +13,7 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# include <stdio.h>
 
 
 typedef struct s_node
@@ -29,5 +30,8 @@ typedef struct s_stack
 	t_node	*last;
 	int		size;
 } t_stack;
+
+void	swap(t_stack *stack);
+
 
 #endif
