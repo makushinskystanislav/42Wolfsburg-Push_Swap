@@ -6,9 +6,11 @@
 /*   By: smakushy <smakushy@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 18:37:01 by smakushy          #+#    #+#             */
-/*   Updated: 2026/12/15 16:14:41 by smakushy         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:04:42 by smakushy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 void	push(t_stack *src, t_stack *dst)
 {
@@ -22,4 +24,24 @@ void	push(t_stack *src, t_stack *dst)
 		src->first->prev = NULL;
 	else
 		src->last = NULL;
+	temp->next = dst->first;
+	if (dst->size != 0)
+		dst->first->prev = temp;
+	else
+		dst->last = temp;
+	dst->first = temp;
+	src->size--;
+	dst->size++;
+}
+
+void	pa(t_stack *a, t_stack *b)
+{
+	push(b, a);
+	write(1, "pa\n", 3);
+}
+
+void	pb(t_stack *a, t_stack *b)
+{
+	push(a, b);
+	write(1, "pb\n", 3);
 }
