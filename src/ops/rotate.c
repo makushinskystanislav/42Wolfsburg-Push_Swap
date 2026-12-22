@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: smakushy <smakushy@student.42.fr>          +#+  +:+       +#+        */
+/*   By: dgvimrad <dgvimrad@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/17 15:26:06 by smakushy          #+#    #+#             */
-/*   Updated: 2026/12/17 17:05:43 by smakushy         ###   ########.fr       */
+/*   Created: 2026/12/14 16:52:27 by dgvimrad          #+#    #+#             */
+/*   Updated: 2026/12/16 18:19:29 by dgvimrad         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,34 +14,39 @@
 
 void	rotate(t_stack *stack)
 {
-	t_node	*temp;
+	t_node	*first;
+	t_node	*last;
 
 	if (stack->size < 2)
 		return ;
-	temp = stack->first;
-	stack->last->next = temp;
-	temp->next->prev = NULL;
-	temp->prev = stack->last;
-	stack->first = temp->next;
-	temp->next = NULL;
-	stack->last = temp;
+	first = stack->first;
+	last = stack->last;
+	stack->first = first->next;
+	stack->first->prev = NULL;
+	last->next = first;
+	first->prev = last;
+	first->next = NULL;
+	stack->last = first;
 }
 
-void	ra(t_stack *a)
+void	ra(t_ctx *ctx)
 {
-	rotate(a);
-	write(1, "ra\n", 3);
+	rotate(&ctx->a);
+	ft_putstr_fd("ra\n", 1);
+	ctx->ops[OP_RA]++;
 }
 
-void	rb(t_stack *b)
+void	rb(t_ctx *ctx)
 {
-	rotate(b);
-	write(1, "rb\n", 3);
+	rotate(&ctx->b);
+	ft_putstr_fd("rb\n", 1);
+	ctx->ops[OP_RB]++;
 }
 
-void	rr(t_stack *a, t_stack *b)
+void	rr(t_ctx *ctx)
 {
-	rotate(a);
-	rotate(b);
-	write(1, "rr\n", 3);
+	rotate(&ctx->a);
+	rotate(&ctx->b);
+	ft_putstr_fd("rr\n", 1);
+	ctx->ops[OP_RR]++;
 }

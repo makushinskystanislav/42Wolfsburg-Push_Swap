@@ -34,14 +34,16 @@ void	push(t_stack *src, t_stack *dst)
 	dst->size++;
 }
 
-void	pa(t_stack *a, t_stack *b)
+void	pa(t_ctx *ctx)
 {
-	push(b, a);
-	write(1, "pa\n", 3);
+	push(&ctx->b, &ctx->a);
+	ft_putstr_fd("pa\n", 1);
+	ctx->ops[OP_PA]++;
 }
 
-void	pb(t_stack *a, t_stack *b)
+void	pb(t_ctx *ctx)
 {
-	push(a, b);
-	write(1, "pb\n", 3);
+	push(&ctx->a, &ctx->b);
+	ft_putstr_fd("pb\n", 1);
+	ctx->ops[OP_PB]++;
 }
